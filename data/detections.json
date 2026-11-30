@@ -12,7 +12,7 @@
   },
   "0ef8b273cccd0c03": {
     "first_seen": "2026-11-25T19:54:27Z",
-    "rejected_digest": "d3ea84938cbb40fccf677d2a6df7adc0b6786cfc342a841898c0b4684eb4c9a0"
+    "rejected_digest": "63529ce60b9969325d021e5628420496a46d01910b920eac924f7debb42a5c9d"
   },
   "215487d78b45f131": {
     "first_seen": "2026-11-25T19:54:27Z",
@@ -21,5 +21,26 @@
   "f8bba028d4c59e6c": {
     "first_seen": "2026-11-26T19:36:13Z",
     "rejected_digest": "fd27101f9cc884711ffe1a40810e2d0f75c686bcf9dd1a77df1c3af89584cc81"
+  },
+  "40d01bedbc5394c4": {
+    "first_seen": "2026-11-30T16:21:05Z",
+    "rejected_digest": "28f7a0ce45fc6d990bb52a104d5d4841f9b06d3ba1e81d8d3c39fda0fc5e1c82"
+  },
+  "8c82091fd9c809b1": {
+    "first_seen": "2026-11-30T16:21:05Z"
+  },
+  "e7f7857605a40d83": {
+    "first_seen": "2026-11-30T16:21:05Z"
+  },
+  "0d108e7b71c40649": {
+    "first_seen": "2026-11-30T16:21:05Z",
+    "rejected_digest": "e4f9a2a4208f0064f2ca133b524adfff3e3d8e66f58e27f67f0cd6d5a101f0b1"
+  },
+  "4aad2bdf1fe7ed5f": {
+    "first_seen": "2026-11-30T16:21:05Z",
+    "rejected_digest": "65350263779c76a57dd5dddbd0f3b80a862105cbf24a35a4530626308acb0dce"
+  },
+  "796415acf1526e46": {
+    "first_seen": "2026-11-30T16:21:05Z"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-11-29T18:40:48Z",
+  "last_run": "2026-11-30T16:21:05Z",
   "sources": {
     "lenovo-storyhub-docs": {
       "status": "verificada manualmente",
@@ -28,87 +28,98 @@
     },
     "hp-inc-edgar": {
       "last_success": null,
-      "checked_at": "2026-11-29T18:40:48Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "no disponible"
     },
     "dell-edgar": {
       "last_success": null,
-      "checked_at": "2026-11-29T18:40:48Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "no disponible"
     },
     "hp-certified-pcs": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
     },
     "hp-certified-printing": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
     },
     "lenovo-certified-pcs": {
       "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
-      "status": "disponible"
+      "checked_at": "2026-11-30T16:21:05Z",
+      "status": "no disponible"
     },
     "dell-certified-pcs": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
     },
     "github-blog": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "parcial"
     },
     "google-latam": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
     },
     "kubernetes-blog": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
     },
     "nist-governance": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
     },
     "apache-airflow": {
-      "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-29T18:40:48Z",
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
       "status": "disponible"
+    },
+    "github-changelog": {
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
+      "status": "disponible"
+    },
+    "google-productos": {
+      "last_success": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:21:05Z",
+      "status": "parcial"
     }
   },
-  "last_attempt": "2026-11-29T18:40:48Z",
+  "last_attempt": "2026-11-30T16:21:05Z",
   "enrichment": "activo",
   "result": "sin edición nueva",
   "metrics": {
-    "failed_sources": 2,
-    "sources_ok": 9,
-    "warnings": 1,
-    "previously_rejected": 4,
-    "eligible": 0
+    "failed_sources": 3,
+    "sources_ok": 10,
+    "warnings": 2,
+    "eligible": 9,
+    "rejected": 4,
+    "deferred": 5
   },
   "usage": {
-    "requests": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "estimated_usd": "0",
+    "requests": 4,
+    "input_tokens": 4726,
+    "output_tokens": 2049,
+    "estimated_usd": "0.01276500",
     "pending_reserved_usd": "0"
   },
   "models": {
     "estándar": {
       "name": "gpt-5.4-mini",
       "available": true,
-      "checked_at": "2026-11-29T18:40:48Z"
+      "checked_at": "2026-11-30T16:21:05Z"
     },
     "profundo": {
       "name": "gpt-5.4",
       "available": true,
-      "checked_at": "2026-11-29T18:40:48Z"
+      "checked_at": "2026-11-30T16:21:05Z"
     }
   }
 }
