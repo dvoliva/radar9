@@ -24,7 +24,16 @@ def array(items):
 
 COPY = {"title": TEXT, "summary": TEXT, "sections": obj(dict.fromkeys(PARTS, TEXT)),
         "concepts": array(obj({"term": TEXT, "definition": TEXT}))}
-REPLY = obj({"publishable": {"type": "boolean"}, **COPY, "evidence": array(TEXT)})
+DECLINES = {
+    "sin_hecho": "El documento no describe un hecho concreto",
+    "no_primaria": "El documento no constituye una fuente primaria",
+    "insuficiente": "La evidencia no alcanza para una nota breve",
+    "fuera_de_ambito": "El asunto no corresponde al ámbito editorial",
+    "contenido_no_admisible": "Contenido no admisible para la edición",
+}
+REPLY = obj({"evidence": array(TEXT), **COPY,
+             "decision": {"type": "string", "enum": ["publicar", *DECLINES],
+                          "description": "Decisión después de examinar la evidencia. Usar publicar para una nota sustentada."}})
 FIELD = {"type": "integer", "minimum": 1, "maximum": 9}
 REF = obj(dict.fromkeys(("source_id", "title", "url", "published_at", "verified_at"), TEXT))
 ARTICLE = obj({**COPY, "id": TEXT, "references": array(REF), "primary": FIELD, "secondary": array(FIELD),

@@ -742,13 +742,17 @@ def _discover(source, now, known_urls, limit, state, adapter):
     if kind == "epa-records":
         return _epa(client, source, endpoint, now, known, limit)
     pattern = re.compile(source["article_path"], re.ASCII | re.I)
+    sections = tuple(source.get("feed_sections", ()))
 
     def guard(url):
         if url in known:
             raise _Known()
         parts = urlsplit(url)
-        if (url == endpoint or parts.query or not pattern.fullmatch(parts.path) or
-                re.search(r"/(?:feed|rss|atom|tag|tags|category|topics?|author|search|page)(?:/|$)|\.(?:xml|rss|atom|pdf)$", parts.path, re.I) or
+        prefix = next((s for s in sections if parts.path.startswith(s)), "")
+        # El nombre de un producto autorizado (p. ej. /products/search/) no es un índice.
+        detail = "/" + parts.path.removeprefix(prefix).lstrip("/")
+        if (url == endpoint or parts.query or (sections and not prefix) or not pattern.fullmatch(parts.path) or
+                re.search(r"/(?:feed|rss|atom|tag|tags|category|topics?|author|search|page)(?:/|$)|\.(?:xml|rss|atom|pdf)$", detail, re.I) or
                 _UNSAFE.search(unquote(parts.path).replace("-", " "))):
             raise _Skip("El enlace no es un detalle autorizado.")
 
@@ -785,7 +789,7 @@ def _discover(source, now, known_urls, limit, state, adapter):
                 continue
             try:
                 hint.url = _url(hint.url, hosts)
-                if source.get("feed_sections") and not urlsplit(hint.url).path.startswith(tuple(source["feed_sections"])):
+                if sections and not urlsplit(hint.url).path.startswith(sections):
                     continue
                 guard(hint.url)
                 if hint.url in tried:

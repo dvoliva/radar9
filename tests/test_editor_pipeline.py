@@ -26,7 +26,7 @@ DOCUMENT = {"source_id": "laboratorio", "title": "Workflow automation test",
                      "The team has not published a comparative evaluation of its process. "
                      "The demonstration documents the handoff and its limits.")}
 REPLY = {
-    "publishable": True,
+    "decision": "publicar",
     "title": "Un ensayo acota el papel de la automatización en las solicitudes",
     "summary": ("Una documentación de prueba describe cómo organizar la entrega de una solicitud entre dos "
                 "equipos. La pieza relevante no es la velocidad prometida sino el control que mantiene una "
@@ -106,6 +106,16 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertFalse((self.root / "data/editions").exists())
 
+    def test_verified_unscheduled_article_can_close_edition_during_poll_cooldown(self):
+        write(self.root / "config/sources.json", [{**SOURCE, "poll_interval_seconds": 3600}])
+        self.run_job()
+        edition = self.root / "data/editions/2026-04-03.json"
+        original = load(edition)
+        edition.unlink()  # Simula una nota válida cuya selección todavía no existe.
+        self.run_job(NOW + timedelta(minutes=5), candidates=())
+        self.assertEqual(load(edition)["items"], original["items"])
+        self.assertEqual(self.provider.calls, 1)
+
     def test_rerun_immutable_and_reuse_article_for_followup(self):
         self.run_job(candidates=[DOCUMENT, DOCUMENT])
         path = self.root / "data/editions/2026-04-03.json"
@@ -169,7 +179,7 @@ class Pipeline(unittest.TestCase):
         complete = {**earlier, "body": earlier["body"] + conclusion}
         def editor(request):
             doc = json.loads(request["messages"][1]["content"])
-            return json.dumps({**REPLY, "publishable": conclusion in doc["body"]}), 1000, 480
+            return json.dumps({**REPLY, "decision": "publicar" if conclusion in doc["body"] else "insuficiente"}), 1000, 480
         with patch.object(self.provider, "generate", side_effect=editor) as generate:
             self.run_job(candidates=[earlier])
             self.run_job(NOW + timedelta(days=1), candidates=[earlier])
@@ -179,6 +189,10 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(a["depth"], "breve")
         self.assertEqual(records(self.root / "data/editions")["2026-04-05"]["items"],
                          [{"id": a["id"], "label": "reciente"}])
+
+    def test_explicit_abstention_never_publishes_even_with_a_complete_response(self):
+        with self.assertRaisesRegex(Invalid, "no constituye una fuente primaria"):
+            evidence({**REPLY, "decision": "no_primaria"}, DOCUMENT["body"])
 
     def test_no_charge_over_budget_or_without_provenance(self):
         with patch.dict(os.environ, {"RADAR_DAILY_USD": "0.00001"}):

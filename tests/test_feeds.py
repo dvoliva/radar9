@@ -162,6 +162,17 @@ class FeedsTest(unittest.TestCase):
         self.assertEqual([r["url"] for r in rows], [NEWS+"nueva"])
         self.assertNotIn(ROOT+"/sports/nota", self.adapter.calls)
 
+    def test_search_product_detail_is_not_a_search_index(self):
+        section = "/products/search/"
+        good, bad = ROOT+section+"new-controls/", ROOT+section+"search/"
+        src = {**SRC, "article_path": section + "[a-z-]+/", "feed_sections": [section]}
+        rows, warnings = self.run_feed({ROBOTS: policy(), INDEX: rss(
+            (good, "2026-11-24", "Anuncio oficial"), (bad, "2026-11-24", "Índice de búsqueda")),
+            good: article()}, src)
+        self.assertEqual([r["url"] for r in rows], [good])
+        self.assertNotIn(bad, self.adapter.calls)
+        self.assertTrue(warnings)
+
     def test_original_article_date_overrides_new_feed_stamp_and_malformed_date_is_not_invented(self):
         def meta(field, value):
             return f'<meta property="article:{field}" content="{value}">'

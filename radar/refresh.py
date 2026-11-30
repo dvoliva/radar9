@@ -189,7 +189,7 @@ def refresh(root, now, discover, source_exception, *, provider=None, remote_budg
     if metrics["sources_ok"]:
         status["last_run"] = ts
     result = "edición ya cerrada" if key in editions else "sin edición nueva"
-    if key not in editions and ready and metrics["sources_ok"]:
+    if key not in editions and ready and (metrics["sources_ok"] or metrics["cached_sources"]):
         available = sorted((a for k, a in articles.items() if k not in previously_listed and
                             0 <= (today - day(a["published_at"])).days <= 6),
                            key=lambda a: (-a["relevance"], a["id"]))
@@ -197,7 +197,7 @@ def refresh(root, now, discover, source_exception, *, provider=None, remote_budg
         items += [{"id": k, "label": "seguimiento"} for k in follow]
         incomplete = any(metrics[v] for v in ("failed_sources", "cached_sources", "warnings", "invalid", "provider_errors", "rejected",
                                                "deferred", "previously_rejected"))
-        if items or not (incomplete or queue):
+        if (metrics["sources_ok"] or available) and (items or not (incomplete or queue)):
             if available:
                 lead = available[0]
                 briefing = lead["summary"]

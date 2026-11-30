@@ -1,0 +1,29 @@
+{
+  "id": "40d01bedbc5394c4",
+  "title": "GitHub cambiará quién paga las revisiones de Copilot cuando no hay una política elegida",
+  "summary": "GitHub anunció un cambio de facturación para organizaciones y empresas con Copilot Business o Enterprise. Desde el 30 de diciembre de 2026, si no se ha guardado una elección para las revisiones de código de miembros con licencia, el cargo pasará por defecto a la organización propietaria del repositorio, con excepciones. No se modificarán las elecciones explícitas ni la política separada para miembros sin licencia. Para el responsable de un presupuesto, la decisión práctica es revisar la política vigente antes de proyectar el gasto: que una opción aparezca hoy como predeterminada no significa que se haya elegido conservarla [1].",
+  "sections": {
+    "event": "GitHub explica que, cuando no hay una elección guardada, actualmente se consume el cupo de Copilot del miembro con licencia de pago. El nuevo valor predeterminado trasladará el cargo a la organización dueña del repositorio. Según la compañía, las cuentas sin uso de pago de AI Credits habilitado, con bloqueo de facturación o sin cliente facturable quedarán en la opción Member [1].",
+    "context": "Hay una diferencia entre ver Default (Member) y haber seleccionado Member. Aunque hoy el efecto pueda parecer idéntico, solo en el primer caso se está dejando la decisión en manos del valor predeterminado. Si ya se eligió Member u Organization, GitHub dice que respetará la configuración [1].",
+    "analysis": "El efecto económico no es necesariamente una subida de precio por revisión. Lo que cambia es a qué presupuesto se atribuye el uso cuando falta una decisión explícita. Si el mismo equipo revisa código en repositorios de distintos propietarios, conviene identificar al propietario antes de asignar el coste esperado a un área.",
+    "implications": "Para un equipo de transformación que utilice Copilot, una revisión útil sería comprobar quién administra la política y contrastar el valor guardado con el presupuesto autorizado. Si la empresa gobierna el ajuste de forma centralizada, GitHub indica que la elección corresponde a un propietario de empresa. No hay información en el anuncio sobre la configuración interna de HP Inc. [1].",
+    "watch": "Antes del cambio, conviene distinguir las organizaciones que dependen del valor predeterminado de las que ya eligieron una opción. Después, comparar los cargos observados con esa lista permitirá detectar atribuciones inesperadas sin confundirlas con un aumento del número de revisiones."
+  },
+  "concepts": [
+    {"term": "Valor predeterminado", "definition": "La opción que aplica el servicio cuando el administrador no ha guardado una elección propia."},
+    {"term": "Propietario del repositorio", "definition": "En este caso, la organización a la que pertenece el repositorio revisado, no necesariamente el equipo del autor del cambio."}
+  ],
+  "references": [
+    {"source_id": "github-changelog", "title": "Copilot code review billing will default to the organization", "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/", "published_at": "2026-11-25", "verified_at": "2026-11-30T16:25:51Z"}
+  ],
+  "primary": 3,
+  "secondary": [1, 4],
+  "industries": ["Tecnología"],
+  "companies": ["GitHub"],
+  "relevance": 86,
+  "depth": "breve",
+  "published_at": "2026-11-25",
+  "detected_at": "2026-11-30T16:21:05Z",
+  "incorporated_at": "2026-11-30T16:28:06Z",
+  "method": "curaduría"
+}

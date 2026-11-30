@@ -1,0 +1,29 @@
+{
+  "id": "a5b261eb143af56b",
+  "title": "Google separa la conservación del historial de búsqueda de su uso para entrenar IA",
+  "summary": "Google anunció un ajuste para quienes quieren mantener activo su historial de servicios de búsqueda sin que su actividad futura en esos servicios se use para entrenar modelos de IA generativa. El anuncio menciona la Búsqueda de Google, Maps y Shopping. La distinción importa: conservar un historial y permitir un uso posterior de sus datos son decisiones diferentes. Google prevé desplegar el control en todo el mundo durante los próximos meses; no afirma que ya esté disponible para cada cuenta. Tampoco anuncia un cambio retroactivo para la actividad anterior [1].",
+  "sections": {
+    "event": "Según Google, el nuevo control permite optar por excluir del entrenamiento la actividad futura en los servicios indicados sin apagar Search Services History. La compañía remite a la página de configuración del historial para consultar y administrar esas preferencias [1].",
+    "context": "El alcance de la nota está delimitado por el tipo de uso: se refiere al entrenamiento de modelos generativos con actividad futura. No describe una eliminación del historial ni dice que la decisión revierta un entrenamiento ya realizado. Conviene no atribuir al ajuste ninguna de esas dos funciones [1].",
+    "analysis": "Para explicar el cambio a un usuario, es más útil hablar de dos preguntas que de un único permiso de privacidad: si quiere conservar su historial y si admite ese uso concreto de la actividad que produzca después. Una respuesta negativa a la segunda pregunta no exige necesariamente una respuesta negativa a la primera.",
+    "implications": "Un equipo de transformación podría aplicar esa misma distinción al revisar un formulario de consentimiento o una guía interna. Esto es una recomendación de diseño: el anuncio no establece qué opciones tiene una cuenta corporativa específica ni modifica por sí mismo las políticas de HP Inc.",
+    "watch": "Antes de actualizar una guía para usuarios en Latinoamérica, conviene comprobar en qué cuentas aparece el control y qué alcance indica la propia pantalla. El anuncio ofrece una ventana mundial de despliegue, no un calendario por país [1]."
+  },
+  "concepts": [
+    {"term": "Finalidad de uso", "definition": "El propósito para el que se emplea un dato. Guardarlo y emplearlo para entrenar un modelo son finalidades que conviene distinguir."},
+    {"term": "Actividad futura", "definition": "Actividad que se genera después de la elección; no equivale a borrar datos anteriores."}
+  ],
+  "references": [
+    {"source_id": "google-productos", "title": "We're rolling out a new model training control for Search Services History.", "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/", "published_at": "2026-11-30", "verified_at": "2026-11-30T16:27:47Z"}
+  ],
+  "primary": 5,
+  "secondary": [1, 8],
+  "industries": ["Tecnología"],
+  "companies": ["Alphabet"],
+  "relevance": 88,
+  "depth": "breve",
+  "published_at": "2026-11-30",
+  "detected_at": "2026-11-30T16:27:47Z",
+  "incorporated_at": "2026-11-30T16:28:06Z",
+  "method": "curaduría"
+}
