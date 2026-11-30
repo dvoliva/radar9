@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "published_at": "2026-11-30T16:30:47Z",
+  "briefing": "Google anunció un ajuste para quienes quieren mantener activo su historial de servicios de búsqueda sin que su actividad futura en esos servicios se use para entrenar modelos de IA generativa. El anuncio menciona la Búsqueda de Google, Maps y Shopping. La distinción importa: conservar un historial y permitir un uso posterior de sus datos son decisiones diferentes. Google prevé desplegar el control en todo el mundo durante los próximos meses; no afirma que ya esté disponible para cada cuenta. Tampoco anuncia un cambio retroactivo para la actividad anterior [1]. Otros focos de la edición: GitHub cambiará quién paga las revisiones de Copilot cuando no hay una política elegida. La cobertura fue parcial; los contenidos no verificados quedaron fuera de esta edición.",
+  "items": [
+    {
+      "id": "a5b261eb143af56b",
+      "label": "nueva"
+    },
+    {
+      "id": "40d01bedbc5394c4",
+      "label": "reciente"
+    }
+  ]
+}

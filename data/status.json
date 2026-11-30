@@ -28,12 +28,12 @@
     },
     "hp-inc-edgar": {
       "last_success": null,
-      "checked_at": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:30:47Z",
       "status": "no disponible"
     },
     "dell-edgar": {
       "last_success": null,
-      "checked_at": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:30:47Z",
       "status": "no disponible"
     },
     "hp-certified-pcs": {
@@ -48,7 +48,7 @@
     },
     "lenovo-certified-pcs": {
       "last_success": "2026-11-29T18:40:48Z",
-      "checked_at": "2026-11-30T16:21:05Z",
+      "checked_at": "2026-11-30T16:30:47Z",
       "status": "no disponible"
     },
     "dell-certified-pcs": {
@@ -92,16 +92,13 @@
       "status": "parcial"
     }
   },
-  "last_attempt": "2026-11-30T16:21:05Z",
+  "last_attempt": "2026-11-30T16:30:47Z",
   "enrichment": "activo",
-  "result": "sin edición nueva",
+  "result": "edición generada",
   "metrics": {
     "failed_sources": 3,
-    "sources_ok": 10,
-    "warnings": 2,
-    "eligible": 9,
-    "rejected": 4,
-    "deferred": 5
+    "cached_sources": 10,
+    "eligible": 0
   },
   "usage": {
     "requests": 4,
@@ -114,12 +111,12 @@
     "estándar": {
       "name": "gpt-5.4-mini",
       "available": true,
-      "checked_at": "2026-11-30T16:21:05Z"
+      "checked_at": "2026-11-30T16:30:47Z"
     },
     "profundo": {
       "name": "gpt-5.4",
       "available": true,
-      "checked_at": "2026-11-30T16:21:05Z"
+      "checked_at": "2026-11-30T16:30:47Z"
     }
   }
 }
