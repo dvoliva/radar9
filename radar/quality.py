@@ -9,6 +9,7 @@ from .classify import norm
 from .store import ROOT, SANTIAGO, Invalid, day, instant, load, records, uid
 
 PARTS = ("event", "context", "analysis", "implications", "watch")
+DEPTH_LIMITS = {"breve": (225, 450), "estándar": (450, 890), "profundo": (810, 1650)}
 TEXT = {"type": "string"}
 
 
@@ -58,6 +59,15 @@ def prose(article):
                       *(c["term"] + ": " + c["definition"] for c in article["concepts"])])
 
 
+def supported_depth(article, target):
+    words = len(prose(article).split())
+    for depth in reversed(DEPTH_LIMITS):
+        lo, hi = DEPTH_LIMITS[depth]
+        if hi <= DEPTH_LIMITS[target][1] and lo <= words <= hi:
+            return depth
+    raise Invalid("Extensión incompatible con la profundidad")
+
+
 def check_copy(article):
     text = prose(article)
     if not 80 <= len(article["summary"].split()) <= 150:
@@ -71,7 +81,7 @@ def check_copy(article):
                                                      for c in article["concepts"]):
         raise Invalid("Glosario incompleto")
     # Margen de edición: no incentivar relleno si la fuente no aporta más contexto.
-    lo, hi = {"breve": (225, 450), "estándar": (450, 890), "profundo": (810, 1650)}[article["depth"]]
+    lo, hi = DEPTH_LIMITS[article["depth"]]
     if not lo <= len(text.split()) <= hi:
         raise Invalid("Extensión incompatible con la profundidad")
     common = {"de", "que", "del", "una", "las", "los", "para", "como", "el", "con", "por", "en", "sin", "su"}

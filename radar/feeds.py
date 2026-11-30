@@ -785,6 +785,8 @@ def _discover(source, now, known_urls, limit, state, adapter):
                 continue
             try:
                 hint.url = _url(hint.url, hosts)
+                if source.get("feed_sections") and not urlsplit(hint.url).path.startswith(tuple(source["feed_sections"])):
+                    continue
                 guard(hint.url)
                 if hint.url in tried:
                     continue
@@ -798,7 +800,7 @@ def _discover(source, now, known_urls, limit, state, adapter):
                         (required and not required.search(title))):
                     raise _Skip("Artículo sin texto editorial utilizable o fuera del ámbito defensivo.")
                 results.append({"source_id": source["id"], "title": title, "url": final,
-                                "published_at": day.isoformat(), "body": body[:2400].rstrip()})
+                                "published_at": day.isoformat(), "body": body})
                 known.update({hint.url, final})
             except _Skip as exc:
                 warn(exc)

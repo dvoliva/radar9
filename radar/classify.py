@@ -10,9 +10,9 @@ def norm(s: str) -> str:
 
 
 TOPICS = {
-    1: ("artificial intelligence", "inteligencia artificial", "generative ai", "ai", "inference", "agentic", "llm", "multimodal", "rag", "foundation model", "open weights", "machine learning"),
+    1: ("artificial intelligence", "inteligencia artificial", "generative ai", "ai", "ia", "copilot", "gemini", "inference", "agentic", "llm", "multimodal", "rag", "foundation model", "open weights", "machine learning"),
     2: ("automation", "automatización", "power automate", "power platform", "process mining", "workflow", "low code", "no code", "rpa", "orchestration"),
-    3: ("earnings", "financial results", "margin", "operating profit", "capital expenditure", "resultados financieros", "strategy", "acquisition", "investment", "economic outlook", "productivity", "tco"),
+    3: ("earnings", "financial results", "margin", "operating profit", "capital expenditure", "resultados financieros", "billing", "facturación", "strategy", "acquisition", "investment", "economic outlook", "productivity", "tco"),
     4: ("cloud", "architecture", "kubernetes", "platform engineering", "devops", "developer", "api", "saas", "integration", "software", "continuous delivery"),
     5: ("governance", "cybersecurity", "gobernanza", "privacy", "protección de datos", "identity", "authentication", "nist", "regulación", "regulatory", "security", "data protection"),
     6: ("personal systems", "printer", "printing", "processor", "workstation", "ai pc", "pc market", "laptop", "notebook", "computadores", "hardware", "supply chain"),

@@ -1,6 +1,5 @@
 """Una edición por día de Santiago. Los fallos de adquisición no son días sin noticias."""
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -10,8 +9,8 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 from .classify import classify, norm
-from .editor import BudgetLimit, EditorialError, Ledger, OpenAI, draft, money, profile, suspicious_document
-from .quality import authorized, check_article, validate
+from .editor import BudgetLimit, EditorialError, Ledger, OpenAI, draft, money, profile, rejection_fingerprint, suspicious_document
+from .quality import authorized, check_article, supported_depth, validate
 from .store import ROOT, SANTIAGO, Invalid, day, instant, load, records, stamp, uid, write
 
 
@@ -122,12 +121,13 @@ def refresh(root, now, discover, source_exception, *, provider=None, remote_budg
             if not meta:
                 metrics["outside_topics"] += 1
                 continue
-            digest = hashlib.sha256((c["title"] + "\n" + c["body"]).encode("utf-8")).hexdigest()
+            c = {**c, "publisher": src["org"]}
+            digest = rejection_fingerprint(c, meta["depth"])
             info = detected.setdefault(k, {"first_seen": ts})
             if info.get("rejected_digest") == digest:
                 metrics["previously_rejected"] += 1
                 continue
-            queue.append(({**c, "publisher": src["org"]}, meta, digest))
+            queue.append((c, meta, digest))
     metrics["eligible"] = len(queue)
     queue.sort(key=lambda e: (-e[1]["relevance"], -day(e[0]["published_at"]).toordinal(), e[0]["url"]))
     limit = int(os.environ.get("RADAR_MAX_ARTICLES", "4"))
@@ -164,6 +164,7 @@ def refresh(root, now, discover, source_exception, *, provider=None, remote_budg
                      "detected_at": detected[k]["first_seen"], "incorporated_at": ts, "method": "ia",
                      "references": [{"source_id": c["source_id"], "title": c["title"], "url": c["url"],
                                      "published_at": c["published_at"], "verified_at": ts}]}
+                a["depth"] = supported_depth(a, meta["depth"])
                 check_article(a, sources, now)
             except BudgetLimit:
                 metrics["deferred"] += 1
@@ -223,6 +224,9 @@ def refresh(root, now, discover, source_exception, *, provider=None, remote_budg
     write(status_file, status)
     validate(root, now=now)
     log("actualización", day=key, result=result, enrichment=status["enrichment"], usage=usage, **dict(metrics))
+    if result == "sin edición nueva" and os.getenv("GITHUB_ACTIONS") == "true":
+        print("::warning title=Sin edición nueva::Se conserva la última edición válida. "
+              "Consulta los contadores de fuentes, rechazos y presupuesto del resumen operativo.", flush=True)
     if not (metrics["sources_ok"] or metrics["cached_sources"]) or metrics["provider_errors"] and not metrics["added"]:
         return 1
     return 0

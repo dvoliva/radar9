@@ -329,6 +329,11 @@ class Catalog:
                     self.priorities[i] = str(priority)
         status = mapping(read_json(root / "data" / "status.json", {}))
         self.last_run = instant(status.get("last_run"))
+        self.last_attempt = instant(status.get("last_attempt"))
+        self.no_new_edition = status.get("result") == "sin edición nueva"
+        metrics = mapping(status.get("metrics"))
+        self.rejected = any(type(n) is int and n > 0 for n in
+                            (metrics.get("rejected"), metrics.get("previously_rejected")))
         self.enrichment = "Activo" if status.get("enrichment") == "activo" else "Pendiente"
         checks = mapping(status.get("sources"))
         self.sources: dict[str, Source] = {}
@@ -501,10 +506,20 @@ def field_grid(c: Catalog) -> str:
 
 
 def status_strip(c: Catalog) -> str:
-    return ('<dl class="status-strip"><div><dt>Última actualización</dt>'
+    return ('<dl class="status-strip"><div><dt>Última consulta a fuentes</dt>'
             f'<dd>{clock(c.last_run)}</dd></div><div><dt>Edición disponible</dt>'
             f'<dd>{day_tag(c.latest.day) if c.latest else "Aún no publicada"}</dd></div>'
-            f'<div><dt>Enriquecimiento con IA</dt><dd>{c.enrichment}</dd></div></dl>')
+            f'<div><dt>Acceso a la IA editorial</dt><dd>{c.enrichment}</dd></div></dl>')
+
+
+def retained_edition_notice(c: Catalog) -> str:
+    if not (c.no_new_edition and c.latest and c.last_attempt
+            and c.last_attempt.date().isoformat() > c.latest.day):
+        return ""
+    reason = " Algunos candidatos no pasaron los controles editoriales." if c.rejected else ""
+    return (f'<aside class="notice" aria-label="Estado de la edición"><strong>Sin edición nueva en la última revisión.</strong>'
+            f'<p>La revisión del {clock(c.last_attempt)} no publicó artículos.{reason} '
+            f'Estás leyendo la edición del {day_tag(c.latest.day)}.</p></aside>')
 
 
 def time_selector(e: Edition) -> str:
@@ -556,8 +571,11 @@ def home(c: Catalog) -> str:
     description = " · ".join(filter(None, (source, f"{lead.minutes} min de lectura"))) if lead else (
         "Actualidad tecnológica y empresarial explicada en español.")
     artwork = f'<div class="sweep" aria-hidden="true"><img src="{asset_url("barrido.svg")}" alt="" width="540" height="390"></div>'
-    result = (f'<header class="home-head"><h1 class="home-title">El radar del día<span>.</span></h1>'
+    retained = retained_edition_notice(c)
+    home_title = "Última edición disponible" if retained else "El radar del día"
+    result = (f'<header class="home-head"><h1 class="home-title">{home_title}<span>.</span></h1>'
               f'<p class="issue-line">{day}</p></header>'
+              f'{retained}'
               f'<section class="cover"><div class="cover-copy"><p class="signal">'
               f'{"En portada · " + esc(c.fields[lead.primary]) if lead else "Cuaderno editorial"}</p>'
               f'<h2>{headline}</h2><p>{esc(description)}</p><div class="cover-actions">'
@@ -584,7 +602,8 @@ def edition_page(c: Catalog, e: Edition | None, today: bool) -> str:
         nav.append(link(c.editions[days[index - 1]].path, "Edición siguiente →", "text-link"))
     return (f'<header class="page-intro"><p class="eyebrow">{"Hoy · Última edición disponible" if today else "Archivo · Edición histórica"}</p>'
             f'<h1>{day_tag(e.day, True)}</h1><p class="dek">El cuaderno de la jornada, artículo por artículo.</p>'
-            f'{archive}</header>' + status_strip(c) + resume_panel() + '<p class="visit-note" data-novelty hidden></p>'
+            f'{archive}</header>' + (retained_edition_notice(c) if today else "")
+            + status_strip(c) + resume_panel() + '<p class="visit-note" data-novelty hidden></p>'
             + edition_notes(c, e) + edition_list(c, e)
             + '<nav class="neighbors" aria-label="Navegación entre ediciones">' + "".join(nav) + '</nav>')
 

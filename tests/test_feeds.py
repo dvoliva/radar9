@@ -144,6 +144,24 @@ class FeedsTest(unittest.TestCase):
         self.assertEqual((rows[0]["published_at"], rows[0]["body"]), ("2026-11-23", COPY))
         self.assertTrue(warnings)
 
+    def test_verified_evidence_late_in_a_detail_survives_discovery(self):
+        closing_fact = "El editor aclara al final del comunicado qué organizaciones pueden participar en la prueba."
+        rows, warnings = self.run_feed({
+            ROBOTS: policy(), INDEX: rss((NEWS+"alcance", "2026-11-24", "Alcance del proyecto")),
+            NEWS+"alcance": article(text=(COPY + " ") * 20, suffix=f"<p>{closing_fact}</p>"),
+        })
+        self.assertEqual(warnings, [])
+        self.assertIn(closing_fact, rows[0]["body"])
+
+    def test_out_of_section_hints_are_not_reported_as_failed_coverage(self):
+        routes = {ROBOTS: policy(), INDEX: rss((ROOT+"/sports/nota", "2026-11-24", "Otra sección"),
+                                              (NEWS+"nueva", "2026-11-24", "Cambios en la plataforma")),
+                  NEWS+"nueva": article()}
+        rows, warnings = self.run_feed(routes, {**SRC, "feed_sections": ["/news/"]})
+        self.assertEqual(warnings, [])
+        self.assertEqual([r["url"] for r in rows], [NEWS+"nueva"])
+        self.assertNotIn(ROOT+"/sports/nota", self.adapter.calls)
+
     def test_original_article_date_overrides_new_feed_stamp_and_malformed_date_is_not_invented(self):
         def meta(field, value):
             return f'<meta property="article:{field}" content="{value}">'
@@ -424,7 +442,7 @@ class FeedsTest(unittest.TestCase):
         self.assertEqual(len({s["id"] for s in CATALOG}), len(CATALOG))
         for s in active:
             with self.subTest(source=s["id"]):
-                self.assertTrue(feeds._valid_config(s, NOW))
+                self.assertTrue(feeds._valid_config(s, datetime.fromisoformat(s["policy"]["reviewed_at"])))
                 self.assertNotIn("hpe.com", s["domains"])
         for sid in ("lenovo", "hp-investor", "dell-investor"):
             self.assertTrue(any(s["id"] in source(sid)["alternative_ids"] for s in active))

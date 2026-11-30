@@ -179,6 +179,20 @@ class StaticSiteTests(unittest.TestCase):
         self.assertEqual(row["added"], "2026-11-23")
         self.assertIn("2026-11-20", {a.get("value") for a in self.page("explorar").attrs("option")})
 
+    def test_later_review_without_new_articles_is_not_a_new_edition(self):
+        fixture(self.root)
+        store(self.root, "data/status.json", {"last_attempt": "2026-11-29T18:40:48Z",
+              "last_run": "2026-11-29T18:40:48Z", "result": "sin edición nueva",
+              "enrichment": "activo", "metrics": {"previously_rejected": 4}})
+        self.cli()
+        for route in ("", "hoy"):
+            page = self.page(route)
+            self.assertIn("Sin edición nueva en la última revisión", page.content)
+            self.assertIn("Algunos candidatos no pasaron los controles editoriales", page.content)
+            self.assertIn("29 de noviembre de 2026, 15:40", page.content)
+            self.assertIn("24 de noviembre de 2026", page.content)
+        self.assertNotIn("Sin edición nueva en la última revisión", self.page("ediciones/2026-11-24").content)
+
     def test_internal_routes_fragments_assets_and_csp(self):
         fixture(self.root)
         self.cli()

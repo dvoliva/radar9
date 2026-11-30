@@ -83,15 +83,38 @@
     "verification": "Feed RSS 200; página individual de muestra 200 con fecha original, canonical y sección editorial."
   },
   {
+    "id": "github-changelog",
+    "org": "GitHub", "name": "GitHub Changelog: anuncios oficiales de producto y plataforma",
+    "domains": ["github.blog"], "endpoint": "https://github.blog/changelog/feed/",
+    "channel_canonicals": ["https://github.blog/changelog/"],
+    "kind": "rss", "fields": [1, 2, 3, 4], "enabled": true,
+    "article_path": "/changelog/20[0-9]{2}-[01][0-9]-[0-3][0-9]-[a-z0-9-]{8,}/?",
+    "article_selector": "body.single-changelog", "body_selector": "main article.editorial-typography .PostContent-main",
+    "policy": {"status": "reviewed", "scope": "rss", "terms_url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies", "reviewed_at": "2026-11-30", "review_until": "2027-04-30", "basis": "Notas de producto publicadas por GitHub en su propio registro RSS. Bajo volumen y atribución; no recopilar perfiles, repositorios de terceros ni procedimientos de explotación."},
+    "evidence": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+  },
+  {
     "id": "google-latam",
     "org": "Google Latinoamérica",
     "name": "Google en español para Latinoamérica: empresa, IA, productos y adopción",
     "domains": ["blog.google"], "endpoint": "https://blog.google/intl/es-419/rss/",
     "kind": "rss", "fields": [1, 2, 3, 4, 6, 7, 8], "enabled": true,
     "article_path": "/intl/es-419/(?:[a-z0-9-]+/){1,4}[a-z0-9%-]{8,}/",
-    "article_selector": "article.uni-article-wrapper", "body_selector": "article.uni-article-wrapper",
+    "article_selector": "article.uni-article-wrapper", "body_selector": "article.uni-article-wrapper .article-container__content",
     "policy": {"status": "reviewed", "scope": "rss", "terms_url": "https://policies.google.com/terms?hl=en", "reviewed_at": "2026-11-24", "review_until": "2027-04-30", "basis": "Feed público de la redacción regional; los términos prohíben acceso automatizado contrario a las instrucciones legibles por máquina. Respetar robots, sin buscadores, contenido de usuarios ni reproducción íntegra."},
     "verification": "200 RSS regional y 200 en la página individual de muestra. No se deduce disponibilidad comercial en Chile a partir del idioma."
+  },
+  {
+    "id": "google-productos",
+    "org": "Google", "name": "Google: anuncios propios de IA, investigación y plataformas de producto",
+    "domains": ["blog.google"], "endpoint": "https://blog.google/rss/",
+    "channel_canonicals": ["https://blog.google/"],
+    "kind": "rss", "fields": [1, 2, 4, 5, 7], "enabled": true,
+    "feed_sections": ["/innovation-and-ai/models-and-research/", "/products-and-platforms/products/gemini/", "/products-and-platforms/products/search/", "/products-and-platforms/products/workspace/", "/products-and-platforms/products/chrome/", "/products-and-platforms/products/google-cloud/"],
+    "article_path": "/(?:innovation-and-ai/models-and-research/[a-z0-9-]+|products-and-platforms/products/(?:gemini|search|workspace|chrome|google-cloud))/[a-z0-9-]{8,}/",
+    "article_selector": "article.uni-article-wrapper", "body_selector": "article.uni-article-wrapper .article-container__content",
+    "policy": {"status": "reviewed", "scope": "rss", "terms_url": "https://policies.google.com/terms?hl=en", "reviewed_at": "2026-11-30", "review_until": "2027-04-30", "basis": "Feed institucional de Google; solo anuncios originales en las secciones de modelos, investigación y productos especificadas. Respetar instrucciones legibles por máquina y límites del editor. No atribuir disponibilidad regional sin evidencia."},
+    "evidence": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/"
   },
   {
     "id": "kubernetes-blog",

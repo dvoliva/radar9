@@ -163,6 +163,23 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(records(self.root / "data/articles"), {})
         self.assertEqual(len(records(self.root / "data/usage")), 1)
 
+    def test_rejected_short_extract_is_reconsidered_when_late_evidence_arrives(self):
+        earlier = {**DOCUMENT, "body": (DOCUMENT["body"] + " ") * 9}
+        conclusion = "The institution has now documented how the review works."
+        complete = {**earlier, "body": earlier["body"] + conclusion}
+        def editor(request):
+            doc = json.loads(request["messages"][1]["content"])
+            return json.dumps({**REPLY, "publishable": conclusion in doc["body"]}), 1000, 480
+        with patch.object(self.provider, "generate", side_effect=editor) as generate:
+            self.run_job(candidates=[earlier])
+            self.run_job(NOW + timedelta(days=1), candidates=[earlier])
+            self.run_job(NOW + timedelta(days=2), candidates=[complete])
+        self.assertEqual(generate.call_count, 2)
+        a = load(self.root / f"data/articles/{uid(DOCUMENT['url'])}.json")
+        self.assertEqual(a["depth"], "breve")
+        self.assertEqual(records(self.root / "data/editions")["2026-04-05"]["items"],
+                         [{"id": a["id"], "label": "reciente"}])
+
     def test_no_charge_over_budget_or_without_provenance(self):
         with patch.dict(os.environ, {"RADAR_DAILY_USD": "0.00001"}):
             self.run_job()
