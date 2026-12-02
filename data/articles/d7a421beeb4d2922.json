@@ -1,0 +1,53 @@
+{
+  "id": "d7a421beeb4d2922",
+  "title": "Google amplía funciones de Search y nuevos datos en Search Console para creadores y sitios",
+  "summary": "Google anunció nuevas funciones de fidelización de audiencia en Search y nuevos datos en Search Console para ayudar a creadores, publishers y marcas a ampliar su alcance y entender mejor su rendimiento en experiencias de búsqueda con IA. El cambio combina señales de preferencia en Search y Discover bajo “Favorites”, habilita perfiles de Search a nivel global y suma métricas sobre clics, grupos de consultas e impresión en AI features. Lo confirmado es el despliegue de estas herramientas; lo que no queda probado aquí es el impacto real sobre tráfico, ingresos o crecimiento, aunque Google afirma mejoras de clics y visibilidad. Para equipos digitales, el anuncio refuerza la necesidad de medir descubrimiento, formato y presencia multiplataforma.",
+  "sections": {
+    "event": "Google informó que está desplegando nuevas funciones de audiencia en Search y nuevos reportes en Search Console. El anuncio incluye “Favorites”, que unifica Preferred Sources en Search y Follows en Discover, y la expansión global de Search profiles para creadores y publishers elegibles. También agrega datos de rendimiento para sitios en Search AI features, incluyendo clics, tasa de clics, impresiones, query groups e impresión en IA, además de reportes para web, social y video [1].",
+    "context": "El texto sitúa estos cambios dentro de la evolución de Search con experiencias de IA y con usuarios que formulan consultas más específicas, usan imágenes, video y voz, y realizan conversaciones de varios turnos. Google sostiene que quiere ayudar a los sitios a aparecer en más formas de búsqueda y ofrecer transparencia e insights a publishers y creadores [1]. En ese marco, presenta las nuevas funciones como una extensión de capacidades ya existentes en Discover y Search.",
+    "analysis": "La noticia es atribuible a Google como cambio propio documentado: afecta a creadores, publishers, marcas y dueños de sitios que usan Search Console o dependen del descubrimiento en Search, Discover y AI features. Lo confirmado es la disponibilidad o despliegue de nuevas herramientas; no queda confirmado por el texto si todos los mercados y cuentas tendrán acceso inmediato, ni el efecto efectivo sobre tráfico o monetización. Google afirma que las AI features envían clics y que algunos sitios ven mejor CTR, pero esos beneficios deben leerse como declaraciones del proveedor, no como validación independiente [1].",
+    "implications": "Para equipos de transformación digital, el anuncio sugiere reforzar el gobierno de analítica: separar desempeño por superficie, revisar qué contenidos atraen visibilidad en AI features y evaluar cómo se presentan web, video y social en una misma estrategia de audiencia. También conviene preparar a editores y marcas para interpretar “Favorites” y Search profiles como capas de distribución, no como sustitutos del sitio propio. Si se usa esta información para priorizar inversión, el punto crítico será comprobar si el tráfico desde IA se traduce en calidad de visita, retorno y fidelidad, algo que este documento no demuestra [1].",
+    "watch": "Conviene seguir tres frentes: el ritmo real de despliegue de Search profiles y de Query groups; si las métricas nuevas quedan disponibles para todos los sitios o por elegibilidad; y si las señales de preferencia y los reportes de IA modifican de manera sostenida la captación de audiencias. También habrá que observar si las afirmaciones de Google sobre clics y visibilidad se reflejan en resultados medibles para publishers y marcas [1]."
+  },
+  "concepts": [
+    {
+      "term": "Search Console",
+      "definition": "Herramienta de Google para que propietarios de sitios revisen cómo se descubren y rinden sus páginas en Search."
+    },
+    {
+      "term": "AI Overviews",
+      "definition": "Experiencia de búsqueda con IA que resume información y muestra enlaces hacia sitios web."
+    },
+    {
+      "term": "Query groups",
+      "definition": "Agrupación de consultas de búsqueda en temas para entender qué preguntas llevan a que un sitio aparezca en resultados con IA."
+    },
+    {
+      "term": "Favorites",
+      "definition": "Función que unifica preferencias de fuentes en Search y Discover para mostrar más contenido de sitios elegidos por el usuario."
+    }
+  ],
+  "primary": 1,
+  "secondary": [],
+  "companies": [
+    "Alphabet"
+  ],
+  "industries": [
+    "Tecnología"
+  ],
+  "relevance": 72,
+  "depth": "estándar",
+  "published_at": "2026-12-01",
+  "detected_at": "2026-12-02T07:57:22Z",
+  "incorporated_at": "2026-12-02T07:57:22Z",
+  "method": "ia",
+  "references": [
+    {
+      "source_id": "google-productos",
+      "title": "Build your audience and measure performance with new Search updates",
+      "url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+      "published_at": "2026-12-01",
+      "verified_at": "2026-12-02T07:57:22Z"
+    }
+  ]
+}

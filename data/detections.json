@@ -51,5 +51,19 @@
   },
   "8d87fe8ce0e1b6d7": {
     "first_seen": "2026-11-30T23:23:09Z"
+  },
+  "95ed91acc204141c": {
+    "first_seen": "2026-12-02T07:57:22Z"
+  },
+  "5d984ba55d28a87f": {
+    "first_seen": "2026-12-02T07:57:22Z",
+    "rejected_digest": "77fca50032530379a644f1b5f5775ba6a2806774eb6945e92d9757855717e8fb"
+  },
+  "d7a421beeb4d2922": {
+    "first_seen": "2026-12-02T07:57:22Z"
+  },
+  "0401b870b873a31e": {
+    "first_seen": "2026-12-02T07:57:22Z",
+    "rejected_digest": "68190e0fb64a8484a42b75e6690b60100dc71786f500ba4b1edfe5d681cb7cf4"
   }
 }
