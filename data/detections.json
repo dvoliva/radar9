@@ -65,5 +65,13 @@
   "0401b870b873a31e": {
     "first_seen": "2026-12-02T07:57:22Z",
     "rejected_digest": "68190e0fb64a8484a42b75e6690b60100dc71786f500ba4b1edfe5d681cb7cf4"
+  },
+  "7f006054e4be7769": {
+    "first_seen": "2026-12-03T12:34:10Z",
+    "rejected_digest": "15657e1079cbcac503cfcf4abee11899d9b1425ce63275511447c2466f321c9b"
+  },
+  "430f1452d0cb97f8": {
+    "first_seen": "2026-12-03T12:34:10Z",
+    "rejected_digest": "927fbf22002e3a4cac8dbaa4477baabfaf191975c956757c37d559308de3d92d"
   }
 }
