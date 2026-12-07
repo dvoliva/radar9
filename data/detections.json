@@ -76,6 +76,10 @@
   },
   "b6f5b4ce5edccfb2": {
     "first_seen": "2026-12-04T19:00:26Z",
-    "rejected_digest": "916b17444cfe0940b710d801679b57e3d00396aa16abc3166fe6642e1c3d5df9"
+    "rejected_digest": "07cf4d11cf593282f5e39bdec6b5347dcec031f668df1fe19ef7a57ad047f0b1"
+  },
+  "7c77d1e6424f6ad8": {
+    "first_seen": "2026-12-07T23:48:24Z",
+    "rejected_digest": "c43c71ea8fca101ca6c13b7dcefd5a4217c48c612ef836a81c5c57cd999e4fb8"
   }
 }
