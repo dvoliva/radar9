@@ -1,7 +1,15 @@
 {
   "7c77d1e6424f6ad894e6e10d2da382328522b4019e2fd037acdca0627549002b": {
     "model": "gpt-5.4-mini",
+    "state": "contabilizado",
+    "reserved_usd": "0.0144555",
+    "input_tokens": 1125,
+    "output_tokens": 849,
+    "estimated_usd": "0.00466425"
+  },
+  "b6f5b4ce5edccfb2b033b594f53c72dbedf0c106056568b60d4ab72eeed95d3f": {
+    "model": "gpt-5.4-mini",
     "state": "reservado",
-    "reserved_usd": "0.0144555"
+    "reserved_usd": "0.01569825"
   }
 }
