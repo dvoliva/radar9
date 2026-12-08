@@ -81,5 +81,27 @@
   "7c77d1e6424f6ad8": {
     "first_seen": "2026-12-07T23:48:24Z",
     "rejected_digest": "c43c71ea8fca101ca6c13b7dcefd5a4217c48c612ef836a81c5c57cd999e4fb8"
+  },
+  "192657911976d73a": {
+    "first_seen": "2026-12-08T21:56:05Z",
+    "rejected_digest": "9e7ad2ab4dd967b92d2af687a3e5793c25ce669ffdd2118707db55112b08f11b"
+  },
+  "def9730fb54a6b83": {
+    "first_seen": "2026-12-08T21:56:05Z",
+    "rejected_digest": "c367ae5816c7ac8f2f0a72d59ee89e757f69d8a862857a50f16eab3eb43d29fb"
+  },
+  "774e6012d0d1f0e6": {
+    "first_seen": "2026-12-08T21:56:05Z",
+    "rejected_digest": "e60bd241b544d7b5650bb40ba7b42391e06512f3ed97ddf19782525ecbbbaf3c"
+  },
+  "8930167b62139fb9": {
+    "first_seen": "2026-12-08T21:56:05Z"
+  },
+  "8d193911d3e2dcd4": {
+    "first_seen": "2026-12-08T21:56:05Z"
+  },
+  "27ce1697ffd873f2": {
+    "first_seen": "2026-12-08T21:56:05Z",
+    "rejected_digest": "c7cd5db7d65fd36e279eb50dcd6e43ba7ff52dc221afbc461d7d96a935c99372"
   }
 }
