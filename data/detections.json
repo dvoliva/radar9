@@ -103,5 +103,27 @@
   "27ce1697ffd873f2": {
     "first_seen": "2026-12-08T21:56:05Z",
     "rejected_digest": "c7cd5db7d65fd36e279eb50dcd6e43ba7ff52dc221afbc461d7d96a935c99372"
+  },
+  "68198ff7b36f8691": {
+    "first_seen": "2026-12-10T00:53:16Z",
+    "rejected_digest": "e9ce507e24aedcb31277846d0d69aa81a86b385e1103d6c1ac5c2366cea06357"
+  },
+  "37f3dc2472ef18ca": {
+    "first_seen": "2026-12-10T00:53:16Z",
+    "rejected_digest": "7400b77c49f30ec74f5787865eb68e7ecd3a40cb9dc81f550a0f11298bea5730"
+  },
+  "7b63f9b3f5f1af5a": {
+    "first_seen": "2026-12-10T00:53:16Z",
+    "rejected_digest": "b649055044c48dd8376c97fdf8b2939d2cf7c00d6d0299237fbe318f586d2aa2"
+  },
+  "db9f3e34b6a28288": {
+    "first_seen": "2026-12-10T00:53:16Z"
+  },
+  "d425ca3e285b0f97": {
+    "first_seen": "2026-12-10T00:53:16Z",
+    "rejected_digest": "f4b9cff140803bd15b97358fde1e476171cfb9501aad876a91fa4676e1664100"
+  },
+  "0b39f61a8fbb2848": {
+    "first_seen": "2026-12-10T00:53:16Z"
   }
 }
