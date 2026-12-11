@@ -124,6 +124,19 @@
     "rejected_digest": "f4b9cff140803bd15b97358fde1e476171cfb9501aad876a91fa4676e1664100"
   },
   "0b39f61a8fbb2848": {
-    "first_seen": "2026-12-10T00:53:16Z"
+    "first_seen": "2026-12-10T00:53:16Z",
+    "rejected_digest": "d8e4accebe1789dd030b96c07d0eaf7f1b9a40aba1326c0b05690b4a273f0002"
+  },
+  "cb97825bf01ead38": {
+    "first_seen": "2026-12-11T03:22:48Z",
+    "rejected_digest": "cab19519bc459bf499219e7522c0b3918181a2dd21787b0f390ecd485014101b"
+  },
+  "da98d010a0f8efcc": {
+    "first_seen": "2026-12-11T03:22:48Z",
+    "rejected_digest": "87b5efca0646c5ca4b0c6fe1c1a992d929795032c79ca0428c7711cf6946137a"
+  },
+  "6a237e47fa41bdd1": {
+    "first_seen": "2026-12-11T03:22:48Z",
+    "rejected_digest": "570dd6c1c492e3dc989fa0d3aff31c1d8a3c117a478cd755bb27dd97f00a8137"
   }
 }
