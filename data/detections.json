@@ -138,5 +138,9 @@
   "6a237e47fa41bdd1": {
     "first_seen": "2026-12-11T03:22:48Z",
     "rejected_digest": "570dd6c1c492e3dc989fa0d3aff31c1d8a3c117a478cd755bb27dd97f00a8137"
+  },
+  "4a7981af39193fa8": {
+    "first_seen": "2026-12-12T03:19:32Z",
+    "rejected_digest": "720e28b281dd71d0e870fe24047cbd2970221bbd28b9d37636770c87e22c6f02"
   }
 }
