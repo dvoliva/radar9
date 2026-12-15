@@ -129,7 +129,7 @@
   },
   "cb97825bf01ead38": {
     "first_seen": "2026-12-11T03:22:48Z",
-    "rejected_digest": "cab19519bc459bf499219e7522c0b3918181a2dd21787b0f390ecd485014101b"
+    "rejected_digest": "e4ed71289734040075566fecd0222697fa8ebc5eb1fd8622999bddc257a09193"
   },
   "da98d010a0f8efcc": {
     "first_seen": "2026-12-11T03:22:48Z",
@@ -141,6 +141,10 @@
   },
   "4a7981af39193fa8": {
     "first_seen": "2026-12-12T03:19:32Z",
-    "rejected_digest": "720e28b281dd71d0e870fe24047cbd2970221bbd28b9d37636770c87e22c6f02"
+    "rejected_digest": "2262940c63b95448e30a8232f297ad6cdcfcaaaa2d0783c276520efcba1bee9f"
+  },
+  "673fa20f2e1f46e5": {
+    "first_seen": "2026-12-15T07:37:34Z",
+    "rejected_digest": "59951973777c580763c313df6563d84469be1fa2bdc1d62b3f8417239a5cc4ae"
   }
 }
