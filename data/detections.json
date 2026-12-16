@@ -146,5 +146,28 @@
   "673fa20f2e1f46e5": {
     "first_seen": "2026-12-15T07:37:34Z",
     "rejected_digest": "59951973777c580763c313df6563d84469be1fa2bdc1d62b3f8417239a5cc4ae"
+  },
+  "a357cf5c5e306651": {
+    "first_seen": "2026-12-16T04:44:20Z"
+  },
+  "69ffcbf351543a85": {
+    "first_seen": "2026-12-16T04:44:20Z",
+    "rejected_digest": "17290861cc3b4df75aa2d41a66d3e471816982324b9d819eced7bb6eb0f68fc5"
+  },
+  "9c626afa46de0734": {
+    "first_seen": "2026-12-16T04:44:20Z"
+  },
+  "472a13cd5b8ace52": {
+    "first_seen": "2026-12-16T04:44:20Z"
+  },
+  "6aa745407325e8c6": {
+    "first_seen": "2026-12-16T04:44:20Z"
+  },
+  "0ae6a8cc18752d30": {
+    "first_seen": "2026-12-16T04:44:20Z"
+  },
+  "d479c9a88cf52121": {
+    "first_seen": "2026-12-16T04:44:20Z",
+    "rejected_digest": "42645312c5a5f936da07e329f09763c757dec65ead4b3edd672a88ce4d13d2cd"
   }
 }

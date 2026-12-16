@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "published_at": "2026-12-16T04:44:20Z",
+  "briefing": "Google anunció Gemini Decision 2, una nueva versión de su modelo de decisiones, disponible desde ahora en la Gemini Decisions API de Google AI Studio y en vista previa pública en Gemini for business [1]. La compañía afirma que mantiene el precio en $0.10 por 1M de tokens de entrada y $0 de salida, y que reduce la latencia a 120-170 ms, además de mejorar capacidades multimodales y de contexto largo [1]. Para líderes de transformación digital, el hecho relevante no es solo el rendimiento declarado, sino la formalización de un tipo de modelo orientado a clasificar, puntuar y enrutar decisiones en una sola llamada. Queda sin confirmar, sin embargo, cómo se comportará fuera de los casos y evaluaciones presentados por Google [1]. Otros focos de la edición: Google anuncia Lyria 4 para Flow Music con mayor control creativo y marca de agua SynthID. La cobertura fue parcial; los contenidos no verificados quedaron fuera de esta edición.",
+  "items": [
+    {
+      "id": "9c626afa46de0734",
+      "label": "reciente"
+    },
+    {
+      "id": "a357cf5c5e306651",
+      "label": "reciente"
+    }
+  ]
+}

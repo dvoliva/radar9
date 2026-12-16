@@ -1,0 +1,59 @@
+{
+  "id": "9c626afa46de0734",
+  "title": "Google lanza Gemini Decision 2 y lo lleva a vista previa pública para empresas",
+  "summary": "Google anunció Gemini Decision 2, una nueva versión de su modelo de decisiones, disponible desde ahora en la Gemini Decisions API de Google AI Studio y en vista previa pública en Gemini for business [1]. La compañía afirma que mantiene el precio en $0.10 por 1M de tokens de entrada y $0 de salida, y que reduce la latencia a 120-170 ms, además de mejorar capacidades multimodales y de contexto largo [1]. Para líderes de transformación digital, el hecho relevante no es solo el rendimiento declarado, sino la formalización de un tipo de modelo orientado a clasificar, puntuar y enrutar decisiones en una sola llamada. Queda sin confirmar, sin embargo, cómo se comportará fuera de los casos y evaluaciones presentados por Google [1].",
+  "sections": {
+    "event": "Google presentó Gemini Decision 2 como nueva versión de su modelo de decisiones y habilitó su acceso inmediato mediante la Gemini Decisions API en Google AI Studio, además de una vista previa pública para Gemini for business en Google Cloud [1]. Según la propia empresa, el modelo conserva el mismo esquema de precio, “$0.10 per 1M input tokens” y “$0 output tokens”, mientras mejora la precisión en tareas multimodales y de contexto largo, y baja la latencia de extremo a extremo a “120-170 ms” [1]. El anuncio describe este tipo de modelo como distinto de uno generativo: en lugar de producir texto token por token, devuelve puntajes de probabilidad para opciones predefinidas a partir de entradas como texto, imágenes, audio, video o PDF [1].",
+    "context": "El texto sitúa el lanzamiento como una evolución reciente de la oferta: Google indica que la Gemini Decisions API se lanzó “last month” y que desde entonces equipos internos y desarrolladores externos han procesado “more than 30 billion decisions” [1]. En ese marco, Gemini Decision 2 se posiciona como una pieza para casos de uso empresariales donde importa evaluar múltiples preguntas sobre un mismo insumo en paralelo: cumplimiento sobre contratos, revisión de llamadas, clasificación de contenido, enrutamiento de agentes o reranking en pipelines de búsqueda y recuperación [1]. Google también atribuye adopción interna en áreas como YouTube y Shopping, pero esas referencias deben leerse como afirmaciones del proveedor sobre implementaciones propias y beneficios operativos, no como validación independiente [1].",
+    "analysis": "La noticia sí está sustentada porque proviene de un anuncio primario de Google sobre un cambio concreto de producto: una nueva versión, disponibilidad actual y condiciones comerciales declaradas [1]. Para empresas, el cambio relevante es arquitectónico: Google empuja un modelo especializado en decisión probabilística, útil para automatizar clasificación, scoring y selección de rutas sin requerir necesariamente generación de texto como paso intermedio. Eso puede simplificar flujos de cumplimiento, atención y orquestación de agentes cuando la tarea se formula como sí/no, opción múltiple o rúbrica [1].\n\nSin embargo, los beneficios comparativos más ambiciosos siguen siendo afirmaciones del proveedor. El liderazgo en un índice externo, la mejora en razonamiento, las ventajas sobre clasificadores personalizados o la reducción de revisiones manuales están descritos por Google, pero el documento no aporta metodología completa, tasas de error por industria ni límites operativos en producción más allá de ejemplos puntuales [1]. Tampoco confirma requisitos de gobernanza, residencia de datos, controles sectoriales o desempeño bajo distribuciones reales de documentos y audio de clientes. Por eso, el hecho publicable es el lanzamiento y su propuesta funcional; la superioridad práctica generalizada aún requiere validación de cada organización [1].",
+    "implications": "Para líderes de transformación digital, Gemini Decision 2 puede ser relevante si buscan reducir complejidad en procesos donde una misma evidencia debe responder muchas preguntas estructuradas: auditoría documental, control de calidad, clasificación de tickets, monitoreo de llamadas o evaluación visual [1]. La promesa económica también importa: al facturarse el insumo compartido una sola vez por solicitud y no cobrar salida, Google está orientando este producto a cargas de scoring masivo y de baja latencia [1].\n\nPara HP Inc., de forma hipotética y sin inferir uso interno alguno, este tipo de modelo sería más pertinente en operaciones de soporte, revisión de documentos, automatización de políticas o priorización de incidencias que en experiencias donde la generación abierta de contenido sea el objetivo principal. La recomendación práctica es evaluar precisión calibrada, trazabilidad de decisiones y costo por flujo completo frente a enfoques alternativos antes de escalarlo.",
+    "watch": "Conviene observar cuatro frentes: si Google mantiene el precio al salir de la vista previa pública; qué métricas publica sobre precisión por modalidad e idioma más allá del índice citado; qué controles empresariales añade para despliegues regulados; y si el ecosistema de APIs y marcos de terceros acelera adopción real en flujos de agentes [1]. También será importante verificar si la mejora de latencia declarada se sostiene con entradas largas y multimodales en ambientes productivos, no solo en demostraciones del proveedor [1]."
+  },
+  "concepts": [
+    {
+      "term": "Modelo de decisiones",
+      "definition": "Modelo de IA diseñado para devolver probabilidades o puntajes entre opciones predefinidas, en lugar de generar una respuesta abierta token por token."
+    },
+    {
+      "term": "Contexto largo",
+      "definition": "Capacidad de procesar entradas extensas, como documentos largos o historiales completos, dentro de una sola solicitud."
+    },
+    {
+      "term": "Multimodal",
+      "definition": "Capacidad de trabajar con varios tipos de entrada, por ejemplo texto, imagen, audio, video o PDF, en un mismo sistema."
+    },
+    {
+      "term": "Latencia de extremo a extremo",
+      "definition": "Tiempo total que tarda una solicitud desde que se envía hasta que se recibe la respuesta utilizable."
+    },
+    {
+      "term": "RAG",
+      "definition": "Arquitectura de recuperación aumentada por generación, donde un sistema busca información relevante antes de responder o decidir."
+    }
+  ],
+  "primary": 1,
+  "secondary": [
+    4
+  ],
+  "companies": [
+    "Alphabet"
+  ],
+  "industries": [
+    "Tecnología"
+  ],
+  "relevance": 86,
+  "depth": "profundo",
+  "published_at": "2026-12-15",
+  "detected_at": "2026-12-16T04:44:20Z",
+  "incorporated_at": "2026-12-16T04:44:20Z",
+  "method": "ia",
+  "references": [
+    {
+      "source_id": "google-productos",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "published_at": "2026-12-15",
+      "verified_at": "2026-12-16T04:44:20Z"
+    }
+  ]
+}
