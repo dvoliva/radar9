@@ -185,5 +185,19 @@
   "7d0c9a2a72bb7509": {
     "first_seen": "2026-12-17T16:30:12Z",
     "rejected_digest": "b5c957643a3fb04f5aa8a873ada45f75a9aee3d8e5988eed7e50b0beaa59917b"
+  },
+  "1c87461fab3fd830": {
+    "first_seen": "2026-12-18T16:13:16Z",
+    "rejected_digest": "0a10bfdc9b704dfe134366f972946f425a7201c4f3bf83f16d949d67a438fe55"
+  },
+  "7ac795cbc19badef": {
+    "first_seen": "2026-12-18T16:13:16Z"
+  },
+  "e5453592470cc1df": {
+    "first_seen": "2026-12-18T16:13:16Z",
+    "rejected_digest": "f582aea0811f995ef7faf2424bab529f6142511c07f23d4ed49801a4eaff3fcf"
+  },
+  "01f05b5c69055d9e": {
+    "first_seen": "2026-12-18T16:13:16Z"
   }
 }

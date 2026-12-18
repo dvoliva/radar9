@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "published_at": "2026-12-18T16:13:16Z",
+  "briefing": "Kubernetes anunció en su blog de producto que en la versión 1.38 el núcleo de Workload-Aware Scheduling queda completo en Beta: la programación sensible a la carga, la programación por topología y el CompositePodGroup ya comparten ese estado, mientras que la preempción consciente de la carga sigue en Beta y apunta a GA en v1.39. El cambio afecta a operadores y equipos que usan Jobs, Deployments u otros controladores que adopten estas APIs. El texto confirma además que estas funciones y el grupo de API siguen desactivados por defecto, por lo que su adopción requiere habilitación explícita y validación operativa. Otros focos de la edición: Google amplía Green Light para optimizar semáforos con IA en más de 100 ciudades. La cobertura fue parcial; los contenidos no verificados quedaron fuera de esta edición.",
+  "items": [
+    {
+      "id": "01f05b5c69055d9e",
+      "label": "reciente"
+    },
+    {
+      "id": "7ac795cbc19badef",
+      "label": "reciente"
+    }
+  ]
+}
