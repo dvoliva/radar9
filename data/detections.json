@@ -199,5 +199,16 @@
   },
   "01f05b5c69055d9e": {
     "first_seen": "2026-12-18T16:13:16Z"
+  },
+  "b18d9a192b69bece": {
+    "first_seen": "2026-12-19T15:27:32Z",
+    "rejected_digest": "a723410743ce11217044a3a2044cd1954e5391d644696633217987db4a655995"
+  },
+  "d5f66f509930544b": {
+    "first_seen": "2026-12-19T15:27:32Z"
+  },
+  "d4cf6d9f914c009c": {
+    "first_seen": "2026-12-19T15:27:32Z",
+    "rejected_digest": "30485f0db0b8c68e08f155b535da5cd5e9d6b951f8613cf2d8080100653be031"
   }
 }
