@@ -214,5 +214,9 @@
   "e669418c5b4349cc": {
     "first_seen": "2026-12-21T19:47:41Z",
     "rejected_digest": "1bc774b609e2360c1b0d0ad5c4ed52e09b6da8e1a15b5f915a652a6da0db678d"
+  },
+  "31933db189ff79c6": {
+    "first_seen": "2026-12-22T17:31:51Z",
+    "rejected_digest": "7e5189f5dab30f522768bc3854a8b6e541ffffc35a7d96b33ccb08eb3fc6641a"
   }
 }
