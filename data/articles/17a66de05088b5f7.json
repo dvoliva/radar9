@@ -1,0 +1,55 @@
+{
+  "id": "17a66de05088b5f7",
+  "title": "Kubernetes v1.38 mueve los perfiles seccomp a registros OCI en alpha",
+  "summary": "Kubernetes anuncia en v1.38 una función alpha para que un Pod obtenga su perfil seccomp desde un registro OCI, en lugar de depender de un archivo ya instalado en cada nodo. El cambio afecta a operadores de clúster, equipos de plataforma y responsables de seguridad que ya gestionan imágenes y artefactos en registros. El texto confirma que el perfil descargado se combina con un perfil base del nodo y, por tanto, solo puede endurecer la ejecución. Queda condicionado a soporte del runtime, a la activación de feature gates y a que el nodo declare compatibilidad. No se confirma aún disponibilidad general ni soporte completo en todos los runtimes.",
+  "sections": {
+    "event": "Kubernetes describe una capacidad nueva en v1.38: un Pod puede referenciar un perfil seccomp alojado en un registro OCI y el nodo lo recupera antes de crear el sandbox. La función está en alpha y requiere habilitar el feature gate en el API server y en el kubelet, además de contar con un runtime compatible. El documento también aclara que el perfil descargado se fusiona con un perfil base del nodo mediante intersección, de modo que solo restringe más la carga de trabajo; no la relaja [1].",
+    "context": "Seccomp es un mecanismo de Linux que limita qué llamadas al sistema puede hacer un contenedor. Hasta ahora, Kubernetes dependía de que ese archivo existiera en cada nodo, lo que obligaba a distribuirlo por imagen de nodo, DaemonSet privilegiado u operadores de perfiles de seguridad. El texto propone usar registros OCI porque ya resuelven la distribución, versionado y mirroring de imágenes; así, el perfil viaja junto con el artefacto de la aplicación y queda fijado por digest [1].",
+    "analysis": "La consecuencia operativa es una mayor alineación entre despliegue de aplicaciones y distribución de perfiles de seguridad: un mismo mecanismo de registro y credenciales sirve para imágenes y seccomp. Sin embargo, el alcance es acotado. El documento no confirma soporte universal: CRI-O sí lo soporta desde v1.38, mientras que containerd sigue en progreso. Tampoco elimina dependencias de plataforma: si un nodo no tiene el perfil, no puede iniciar el Pod; si el nodo o el runtime no soportan la función, el scheduler evita ubicar allí esos Pods o el kubelet los rechaza. Además, el propio texto limita el efecto de seguridad: el perfil remoto solo endurece, nunca amplía permisos [1].",
+    "implications": "Para una organización que opera Kubernetes, la lectura práctica es que esta alpha puede simplificar la gobernanza de perfiles de contención al reutilizar procesos ya existentes de publicación, firma y distribución de artefactos. Aun así, conviene tratarla como un piloto técnico: validar compatibilidad del runtime, políticas de admisión y comportamiento en nodos heterogéneos. Para transformación digital, el interés está en acercar seguridad y despliegue a un mismo flujo de entrega. Lo que sigue sin confirmarse es su madurez de producción, la amplitud real de soporte por runtime y si la adopción de AppArmor o controles adicionales llegará en el mismo ritmo que su evolución [1].",
+    "watch": "Conviene observar tres frentes: la llegada de soporte estable en containerd, la evolución del feature gate hacia beta y la ampliación a otros perfiles de seguridad como AppArmor. También habrá que revisar cómo se integran las políticas de admisión, la compatibilidad con nodos antiguos y la administración de credenciales de registro, porque el texto advierte que un perfil ya presente en un nodo puede ser usado sin volver a comprobar credenciales del Pod. En resumen, la promesa es de estandarización operativa; la restricción, que todavía depende de soporte parcial y de una base de nodos preparada [1]."
+  },
+  "concepts": [
+    {
+      "term": "seccomp",
+      "definition": "Mecanismo de seguridad de Linux que restringe las llamadas al sistema que puede realizar un proceso o contenedor."
+    },
+    {
+      "term": "OCI registry",
+      "definition": "Registro de artefactos compatible con OCI, usado para almacenar y distribuir imágenes y otros artefactos versionados."
+    },
+    {
+      "term": "feature gate",
+      "definition": "Interruptor de activación en Kubernetes para habilitar funciones nuevas o experimentales de forma controlada."
+    },
+    {
+      "term": "digest",
+      "definition": "Identificador criptográfico fijo de un artefacto; permite referenciar una versión exacta sin depender de una etiqueta mutable."
+    },
+    {
+      "term": "intersección",
+      "definition": "Forma de combinar dos perfiles en la que solo quedan permitidas las operaciones autorizadas por ambos."
+    }
+  ],
+  "primary": 4,
+  "secondary": [],
+  "companies": [],
+  "industries": [
+    "Tecnología"
+  ],
+  "relevance": 73,
+  "depth": "estándar",
+  "published_at": "2026-12-22",
+  "detected_at": "2026-12-23T17:13:59Z",
+  "incorporated_at": "2026-12-23T17:13:59Z",
+  "method": "ia",
+  "references": [
+    {
+      "source_id": "kubernetes-blog",
+      "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+      "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+      "published_at": "2026-12-22",
+      "verified_at": "2026-12-23T17:13:59Z"
+    }
+  ]
+}

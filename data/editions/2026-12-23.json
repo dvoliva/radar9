@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-23",
+  "published_at": "2026-12-23T17:13:59Z",
+  "briefing": "Google publica una entrevista técnica en la que describe cómo su equipo de Gemini dice haber recuperado terreno en modelos de frontera mediante iteración rápida, nuevos datos de post-entrenamiento y una combinación de preentrenamiento, refuerzo y trabajo de hardware. La pieza atribuye a sus propios modelos mejoras en usabilidad, seguridad y eficiencia: Neon reduce conductas no deseadas frente a Carbon y Helium iguala una métrica de inteligencia de Hydrogen con menos tokens de salida. También afirma que más de 100,000 ingenieros internos ya trabajan con un flujo agent-first. Lo confirmado es un cambio de producto y de enfoque operativo; lo no confirmado por fuentes independientes son los beneficios externos prometidos. Otros focos de la edición: Kubernetes v1.38 mueve los perfiles seccomp a registros OCI en alpha. La cobertura fue parcial; los contenidos no verificados quedaron fuera de esta edición.",
+  "items": [
+    {
+      "id": "3dfee51dbd73b060",
+      "label": "reciente"
+    },
+    {
+      "id": "17a66de05088b5f7",
+      "label": "reciente"
+    }
+  ]
+}
