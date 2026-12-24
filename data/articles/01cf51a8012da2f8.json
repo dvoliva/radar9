@@ -1,0 +1,55 @@
+{
+  "id": "01cf51a8012da2f8",
+  "title": "Kubernetes agrega límites de PID por Pod en fase Alpha",
+  "summary": "Kubernetes anunció en v1.38 una capacidad Alpha para asignar límites de procesos por Pod, además del tope ya existente a nivel de nodo. El cambio afecta sobre todo a equipos de plataforma, seguridad y desarrollo que operan cargas heterogéneas: trabajos no confiables, agentes de IA, runners de CI, colectores de logs o proxies de malla. La novedad permite contener mejor un Pod concreto sin relajar el límite del nodo para todos. Sin embargo, sigue siendo una función limitada: requiere Linux con cgroup v2, activación explícita en apiserver y kubelet, no admite LimitRange y en esta etapa no reporta el límite efectivo aplicado. La nota sustenta una publicación técnica breve.",
+  "sections": {
+    "event": "Kubernetes informó que en la versión v1.38 se introduce un recurso Alpha para fijar un límite de PID directamente en un Pod. Según la documentación, el kubelet aplica el menor entre el límite pedido por el Pod y el límite del nodo; si el Pod no define un valor, el comportamiento previo del nodo no cambia. El anuncio también aclara que el ajuste es solo a nivel de Pod, no de contenedor, y que el recurso no puede elevar el presupuesto por encima del techo del nodo [1].",
+    "context": "El texto parte de una limitación histórica del modelo anterior: desde Kubernetes 1.14 existía un límite de PID a nivel de nodo configurado en kubelet, útil como barrera de seguridad, pero uniforme para todos los Pods [1]. Ese enfoque funciona como tope general, aunque mezcla cargas con necesidades distintas. Por un lado están los Pods restringidos, como sandboxes de agentes o runners que ejecutan código externo; por otro, Pods de infraestructura, como colectores de logs o proxies, que pueden requerir más margen. En este contexto, el proveedor plantea que la nueva capacidad busca granularidad sin abandonar la protección global del nodo [1].",
+    "analysis": "Lo confirmado es el alcance funcional: el límite por Pod ayuda a aislar cargas no confiables y a evitar que un proceso excesivo agote PIDs del nodo, mientras conserva el techo definido por el administrador [1]. Lo que queda sin confirmar es el impacto operativo real en producción: el texto no aporta métricas de adopción, reducción de incidentes ni pruebas comparativas externas. También delimita restricciones importantes: solo funciona en Linux con cgroup v2, exige feature gate en dos componentes, no se integra con LimitRange y, en esta fase, no reporta el valor efectivo aplicado cuando el Pod solicita más que el nodo permite [1]. En términos de gestión, esto reduce riesgo técnico, pero añade complejidad de habilitación y de observabilidad.",
+    "implications": "Para HP Inc. o para equipos de transformación digital que operan sobre Kubernetes, el cambio refuerza una práctica de aislamiento por carga de trabajo: separar presupuestos de procesos para sandboxes, automatizaciones o servicios de plataforma. La hipótesis útil es que un control más fino puede mejorar la convivencia entre equipos de confianza distinta sin sobredimensionar el nodo para todos. Aun así, conviene tratar la función como experimental: validar compatibilidad con Linux y cgroup v2, revisar políticas de admisión para suplir la ausencia de LimitRange y probar el comportamiento ante rollback del feature gate antes de llevarlo a entornos productivos [1].",
+    "watch": "Conviene observar tres cosas: primero, si Kubernetes eleva la función de Alpha a Beta y habilita por defecto el feature gate; segundo, si incorpora el reporte del límite efectivo para mejorar la trazabilidad operativa; y tercero, si amplía el soporte de programación para excluir de antemano nodos incompatibles con cgroup v2 [1]. En paralelo, los equipos deben vigilar el efecto del límite sobre Pods que usan exec probes, PreStop hooks o agentes con varios contenedores, porque el propio anuncio fija un rango mínimo y máximo y advierte que algunos casos podrían seguir necesitando el tope a nivel de nodo [1]."
+  },
+  "concepts": [
+    {
+      "term": "PID",
+      "definition": "Identificador de proceso en Linux; cada proceso consume uno y el sistema tiene un número finito disponible por nodo."
+    },
+    {
+      "term": "cgroup v2",
+      "definition": "Mecanismo de control de recursos de Linux requerido por esta función para aplicar límites de PID a nivel de Pod."
+    },
+    {
+      "term": "Feature gate",
+      "definition": "Interruptor de habilitación de una capacidad experimental en componentes de Kubernetes como kube-apiserver y kubelet."
+    },
+    {
+      "term": "Alpha",
+      "definition": "Etapa temprana de una función, útil para pruebas y validación, con restricciones y compatibilidad limitada."
+    },
+    {
+      "term": "Pod",
+      "definition": "Unidad de ejecución en Kubernetes que agrupa uno o más contenedores y, en este caso, puede recibir un límite compartido de PID."
+    }
+  ],
+  "primary": 4,
+  "secondary": [],
+  "companies": [],
+  "industries": [
+    "Tecnología"
+  ],
+  "relevance": 73,
+  "depth": "estándar",
+  "published_at": "2026-12-23",
+  "detected_at": "2026-12-24T17:14:18Z",
+  "incorporated_at": "2026-12-24T17:14:18Z",
+  "method": "ia",
+  "references": [
+    {
+      "source_id": "kubernetes-blog",
+      "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+      "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "published_at": "2026-12-23",
+      "verified_at": "2026-12-24T17:14:18Z"
+    }
+  ]
+}

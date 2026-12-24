@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-24",
+  "published_at": "2026-12-24T17:14:18Z",
+  "briefing": "Kubernetes anunció en v1.38 una capacidad Alpha para asignar límites de procesos por Pod, además del tope ya existente a nivel de nodo. El cambio afecta sobre todo a equipos de plataforma, seguridad y desarrollo que operan cargas heterogéneas: trabajos no confiables, agentes de IA, runners de CI, colectores de logs o proxies de malla. La novedad permite contener mejor un Pod concreto sin relajar el límite del nodo para todos. Sin embargo, sigue siendo una función limitada: requiere Linux con cgroup v2, activación explícita en apiserver y kubelet, no admite LimitRange y en esta etapa no reporta el límite efectivo aplicado. La nota sustenta una publicación técnica breve. La cobertura fue parcial; los contenidos no verificados quedaron fuera de esta edición.",
+  "items": [
+    {
+      "id": "01cf51a8012da2f8",
+      "label": "reciente"
+    }
+  ]
+}
