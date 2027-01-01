@@ -1,0 +1,11 @@
+{
+  "date": "2027-01-01",
+  "published_at": "2027-01-01T18:10:04Z",
+  "briefing": "Kubernetes anuncia en v1.38 una capacidad alfa para publicar, mediante condiciones del ciclo de vida del nodo, si un proceso de drain está en curso y si cumple los criterios definidos por quien ejecuta la operación. La propuesta apunta a mejorar la observabilidad para administradores, tableros y automatizaciones de mantenimiento, sin cambiar la política de drenado ni garantizar comportamiento adicional fuera de la señal observada. La función llega deshabilitada por defecto y su publicación es de mejor esfuerzo: si falla una actualización de estado, el comando conserva el resultado original. El documento aclara además que la señal es específica de esa invocación y no equivale a que el nodo quede listo para terminación. La cobertura fue parcial; los contenidos no verificados quedaron fuera de esta edición.",
+  "items": [
+    {
+      "id": "8a55a550e4cc3be1",
+      "label": "reciente"
+    }
+  ]
+}
